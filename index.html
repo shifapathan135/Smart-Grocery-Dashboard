@@ -1,1 +1,37 @@
-
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Grocery Dashboard</title>
+<style>
+body{font-family:Arial;background:#f2f2f2;padding:15px}
+h1{color:#2e7d32}
+.card{background:white;padding:15px;border-radius:12px;margin:10px 0;box-shadow:0 2px 8px #ccc}
+button{background:#2e7d32;color:white;border:0;padding:10px 15px;border-radius:8px}
+input{padding:10px;width:70%;border-radius:8px;border:1px solid #ccc}
+</style>
+</head>
+<body>
+<h1>🛒 Smart Grocery Dashboard</h1>
+<div class="card">
+<h3>Add Item</h3>
+<input id="item" placeholder="Ex: Milk, Rice">
+<button onclick="add()">Add</button>
+<ul id="list"></ul>
+</div>
+<div class="card">
+<h3>Total Items: <span id="count">0</span></h3>
+</div>
+<script>
+function add(){
+let v=document.getElementById('item').value;
+if(!v) return;
+let li=document.createElement('li');
+li.innerText=v;
+document.getElementById('list').appendChild(li);
+document.getElementById('item').value='';
+document.getElementById('count').innerText=document.querySelectorAll('li').length;
+}
+</script>
+</body>
+</html>
