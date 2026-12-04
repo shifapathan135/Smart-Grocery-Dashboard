@@ -10,5 +10,5 @@ Smart grocery dashboard - A smart way to manage grocery producs, stock and save 
 ## Live Link
 https://shifapathan135.github.io/Smart-Grocery-Dashboard/
 
-## Banaya Kisne?
-Shifa Pathan
+## Created By 
+Shifa Nurulhuda Khan
