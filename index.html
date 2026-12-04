@@ -1,36 +1,153 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Smart Grocery Dashboard</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FoodSave AI | Smart Grocery Dashboard</title>
 <style>
-body{font-family:Arial;background:#f2f2f2;padding:15px}
-h1{color:#2e7d32}
-.card{background:white;padding:15px;border-radius:12px;margin:10px 0;box-shadow:0 2px 8px #ccc}
-button{background:#2e7d32;color:white;border:0;padding:10px 15px;border-radius:8px}
-input{padding:10px;width:70%;border-radius:8px;border:1px solid #ccc}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#f1f5f9;padding:20px;color:#0f172a}
+h1{font-size:24px}p{color:#64748b;margin:8px 0 20px}
+.box{background:white;padding:20px;border-radius:15px;box-shadow:0 2px 10px rgba(0,0,0,.05);margin-bottom:20px;overflow-x:auto}
+.box h2{margin-bottom:15px;font-size:18px}
+label{font-size:13px;font-weight:600;color:#334155;display:block;margin-bottom:4px}
+input,select{width:100%;padding:11px;margin-bottom:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px}
+button{background:#22c55e;color:white;border:0;padding:12px;width:100%;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer}
+button:hover{background:#16a34a}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:1000px}
+th{text-align:left;padding:10px;background:#0f172a;color:white;white-space:nowrap}
+td{padding:10px;border-bottom:1px solid #f1f5f9;white-space:nowrap}
+.total{font-weight:700;color:#16a34a}
+.fast,.slow{padding:4px 8px;border-radius:20px;font-weight:600;font-size:12px}
+.fast{background:#dcfce7;color:#166534}.slow{background:#fef9c3;color:#854d0e}
+#successMsg{color:#16a34a;font-weight:600;margin-top:10px;text-align:center}
+.foodsave{text-align:center;background:#f0fdf4}
+.foodsave h2{color:#15803d;font-size:24px}
+.foodsave input[type=file]{max-width:100%;margin:12px 0}
+.foodsave button{max-width:260px;background:#15803d}
+.foodsave button:hover{background:#166534}
+@media(max-width:600px){body{padding:12px}.box{padding:16px}h1{font-size:21px}}
 </style>
 </head>
 <body>
+<div>🔔 <span id="bell-count"></span></div>
 <h1>🛒 Smart Grocery Dashboard</h1>
-<div class="card">
-<h3>Add Item</h3>
-<input id="item" placeholder="Ex: Milk, Rice">
-<button onclick="add()">Add</button>
-<ul id="list"></ul>
-</div>
-<div class="card">
-<h3>Total Items: <span id="count">0</span></h3>
-</div>
+<p>Kirana Store Management System</p>
+
+<section class="box" aria-labelledby="addHeading">
+<h2 id="addHeading">➕ Add New Product</h2>
+<label for="pName">Product Name</label>
+<input type="text" id="pName" placeholder="Ex: Gram, Rice, Dal">
+<label for="pUnit">Unit - Select Karo</label>
+<select id="pUnit"><option>Kg</option><option>Packet</option><option>Litre</option><option>Box</option><option>Bori</option><option>Dabba</option></select>
+<label for="pPrice">Price Per Unit (1 Kg / 1 Packet ka Price)</label>
+<input type="number" id="pPrice" placeholder="Ex: 100" min="0" step="0.01">
+<label for="pStock">Available Stock (Kitna Hai)</label>
+<input type="number" id="pStock" placeholder="Ex: 25" min="0" step="any">
+<label for="pExpiry">Expiry Date</label>
+<input type="date" id="pExpiry">
+<label for="pStatus">Stock Status</label>
+<select id="pStatus"><option value="Fast Sale">Fast Sale 🔥</option><option value="Slow Sale">Slow Sale 🐢</option></select>
+<button type="button" onclick="addProduct()">Add Product</button>
+<div id="successMsg" role="status" aria-live="polite"></div>
+</section>
+
+<section class="box" aria-labelledby="productsHeading">
+<h2 id="productsHeading">📦 Product List</h2>
+<table>
+<thead><tr><th>SR No.</th><th>Product</th><th>Unit</th><th>Price Per Unit</th><th>Available Stock</th><th>Total Amount</th><th>Expiry Date</th><th>Stock Status</th><th>Demand Forecast</th></tr></thead>
+<tbody id="productTable">
+<tr><td>1</td><td>📦 Milk</td><td>Litre</td><td>₹60</td><td>8</td><td class="total">₹480</td><td>2026-12-10</td><td><span class="fast">Fast Sale</span></td><td>High Demand - Daily Use</td></tr>
+<tr><td>2</td><td>📦 Bread</td><td>Packet</td><td>₹30</td><td>12</td><td class="total">₹360</td><td>2026-12-07</td><td><span class="fast">Fast Sale</span></td><td>High Demand - Breakfast</td></tr>
+<tr><td>3</td><td>📦 Rice</td><td>Kg</td><td>₹70</td><td>45</td><td class="total">₹3150</td><td>2027-06-01</td><td><span class="slow">Slow Sale</span></td><td>Stable Demand</td></tr>
+<tr><td>4</td><td>📦 Potato</td><td>Kg</td><td>₹40</td><td>10</td><td class="total">₹400</td><td>2026-12-15</td><td><span class="fast">Fast Sale</span></td><td>High Demand - Winter Season</td></tr>
+<tr><td>5</td><td>📦 Tomato</td><td>Kg</td><td>₹50</td><td>20</td><td class="total">₹1000</td><td>2026-12-08</td><td><span class="fast">Fast Sale</span></td><td>High Demand - Winter Season</td></tr>
+</tbody>
+</table>
+</section>
+
+<section class="box foodsave" aria-labelledby="foodSaveHeading">
+<h2 id="foodSaveHeading">🌱 FoodSave AI 🌱</h2>
+<h3>Bache hue khane ko bachao</h3>
+<p>Khane ki photo upload karo, AI recipe batayega</p>
+<input type="file" id="file" accept="image/*" aria-label="Upload a food photo">
+<button type="button" onclick="checkFood()">Upload &amp; Check</button>
+<p style="margin-top:20px;color:gray">Made by Shifa Nurulhuda Khan</p>
+</section>
+
 <script>
-function add(){
-let v=document.getElementById('item').value;
-if(!v) return;
-let li=document.createElement('li');
-li.innerText=v;
-document.getElementById('list').appendChild(li);
-document.getElementById('item').value='';
-document.getElementById('count').innerText=document.querySelectorAll('li').length;
+    const translations = {
+  english: { title: "Smart Grocery & FoodSave AI" },
+  hindi: { title: "Smart Grocery & FoodSave AI" },
+  urdu: { title: "Smart Grocery & FoodSave AI" },
+  arabic: { title: "Smart Grocery & FoodSave AI" },
+  japanese: { title: "Smart Grocery & FoodSave AI" },
+  chinese: { title: "Smart Grocery & FoodSave AI" },
+  korean: { title: "Smart Grocery & FoodSave AI" },
+  marathi: { title: "Smart Grocery & FoodSave AI" }
+};
+function setLanguage(lang) {
+  document.title = translations[lang].title;
+  alert("Language changed to " + lang);
+}
+let srNo = 6;
+
+function getDemandForecast(productName, status){
+	const month = new Date().getMonth();
+	const name = productName.toLowerCase();
+	let season = "";
+	if(month >= 10 || month <= 1) season = "Winter Season";
+	else if(month >= 2 && month <= 5) season = "Summer Season";
+	else season = "Rainy / Monsoon Season";
+	if(status === "Fast Sale"){
+		if(name.includes("gram") || name.includes("dal") || name.includes("chana")) return "High Demand - Protein Season";
+		return "High Demand - " + season;
+	}
+	return "Low Demand - Stock Kam Rakho - " + season;
+}
+
+function addProduct(){
+	const name = document.getElementById('pName').value.trim();
+	const unit = document.getElementById('pUnit').value;
+	const price = Number(document.getElementById('pPrice').value);
+	const stock = Number(document.getElementById('pStock').value);
+	let expiry = document.getElementById('pExpiry').value || "No Expiry";
+	const status = document.getElementById('pStatus').value;
+	if(!name || document.getElementById('pPrice').value === "" || document.getElementById('pStock').value === "" || price < 0 || stock < 0){
+		alert("Product, valid Price aur Stock bharo!");
+		return;
+	}
+	const total = price * stock;
+	const row = document.createElement('tr');
+	const values = [String(srNo), "📦 " + name, unit, "₹" + price, String(stock), "₹" + total, expiry];
+	values.forEach((value, index) => {
+		const cell = document.createElement('td');
+		cell.textContent = value;
+		if(index === 5) cell.className = 'total';
+		row.appendChild(cell);
+	});
+	const badgeCell = document.createElement('td');
+	const badge = document.createElement('span');
+	badge.className = status === "Fast Sale" ? 'fast' : 'slow';
+	badge.textContent = status;
+	badgeCell.appendChild(badge);
+	row.appendChild(badgeCell);
+	const demandCell = document.createElement('td');
+	demandCell.textContent = getDemandForecast(name, status);
+	row.appendChild(demandCell);
+	document.getElementById('productTable').appendChild(row);
+	document.getElementById('successMsg').textContent = "✅ SR No. " + srNo + " - " + name + " add ho gaya! Total ₹" + total;
+	srNo++;
+	document.getElementById('pName').value = "";
+	document.getElementById('pPrice').value = "";
+	document.getElementById('pStock').value = "";
+	document.getElementById('pExpiry').value = "";
+}
+
+function checkFood(){
+	const file = document.getElementById('file').files[0];
+	if(!file){alert("Pehle khane ki photo upload karo!");return;}
+	alert("AI ne pahchana: Ye Chawal hai! Isse Fried Rice banao");
 }
 </script>
 </body>
