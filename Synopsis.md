@@ -37,7 +37,8 @@ To solve these problems, we made this website.
 - Login and Signup
 - Discount and Offer Section
 
-## 7. The project also includes FoodSave AI, a smart feature designed to reduce food wastage. It tracks the stock and expiry date of grocery items. When any item is about to expire, FoodSave AI suggests recipes and usage ideas so that the food can be used on time instead of getting wasted. The Smart Grocery Dashboard helps the user to add products, check stock, and manage daily grocery needs easily in one place.
+## 7. FoodSave AI.
+The project also includes FoodSave AI, a smart feature designed to reduce food wastage. It tracks the stock and expiry date of grocery items. When any item is about to expire, FoodSave AI suggests recipes and usage ideas so that the food can be used on time instead of getting wasted. The Smart Grocery Dashboard helps the user to add products, check stock, and manage daily grocery needs easily in one place.
 
 ## 8. Video Demo link
 https://youtu.be/ERumzBPzRP4?feature=shared
