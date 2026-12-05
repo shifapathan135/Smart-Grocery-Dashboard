@@ -1,4 +1,4 @@
-# Synopsis - Smart Grocer Dashboard+ FoodSave AI
+# Synopsis - Smart Grocery Dashboard+FoodSave AI
 
 ## 1. Introduction
 Today everyone is busy and does not have time to go to market daily. Food & Groceries is an online website where users can buy fresh food, vegetables, fruits, dairy products and daily household items from home easily.
