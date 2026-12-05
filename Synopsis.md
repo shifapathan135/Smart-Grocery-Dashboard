@@ -39,7 +39,10 @@ To solve these problems, we made this website.
 
 ## 7. The project also includes FoodSave AI, a smart feature designed to reduce food wastage. It tracks the stock and expiry date of grocery items. When any item is about to expire, FoodSave AI suggests recipes and usage ideas so that the food can be used on time instead of getting wasted. The Smart Grocery Dashboard helps the user to add products, check stock, and manage daily grocery needs easily in one place.
 
-## 8. Conclusion
+## 8. Video Demo link
+https://youtu.be/ERumzBPzRP4?feature=shared
+
+## 9. Conclusion
 This website makes shopping simple, fast and comfortable. It saves time and gives fresh items at home. In future it can become a full online shopping app.
 
 Created By: Shifa Nurulhuda Khan
